@@ -1,0 +1,77 @@
+---
+title: "Lab 2 STA 112"
+output: pdf_document
+date: "2025-02-13"
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## For this lab, you will need to write your R code within the code chunks provided. If you need to provide a narrative answer, use complete sentences; otherwise, points may be deducted.
+
+# 1. Import the built-in R dataset named *mtcars*. How many rows and how many columns does the mtcars data set have?(5pts)
+```{r}
+data(mtcars)
+dim(mtcars)
+```
+
+## Answer: The mtcars dataset has 32 rows and 11 columns. 
+
+# 2. Provide a summary of the dataset.(5pts)
+```{r}
+summary(mtcars)
+```
+
+# 3. We want to explore the relationship between a car's fuel efficiency (mpg) and its horsepower. Using the mtcars dataset, create a visual summary to display the relationship between these two variables. Consider which variable is the independent one and which is the dependent one; think about which variable might influence the other. Make sure to label the axes and provide a title for your plot, avoiding any reference to R language. What do you observe about the relationship between the two variables? (15pts)
+```{r}
+plot(mtcars$hp, mtcars$mpg,
+     xlab = "Horsepower",
+     ylab = "Fuel Efficiency (in mpg)",
+     pch = 16,
+     main = "Relationship between Horsepower 
+     and Fuel Efficiency")
+abline(30.09886, -0.06823)  
+```
+
+## Answer: There is a strong, negative, and linear relationship between a car's horsepower and its fuel efficiency. Generally, as a car's horsepower increases, its fuel efficiency decreases. 
+
+# 4.Fit a linear model on the mtcars dataset to predict a car's fuel efficiency (mpg) based on its horsepower. What is the intercept? Interpret this value. What is the slope? Interpret this value.(15pts)
+```{r}
+lm(mtcars$mpg ~ mtcars$hp)
+?mtcars
+```
+
+## Answer: The linear model's intercept is 30.09886, meaning that when a car's horsepower is 0, its predicted fuel efficiency is 30.09886 mpg. However, this intercept is irrelevant since a car cannot have 0 horsepower and operate. The linear model's slope is -0.06823, meaning that for every one unit increase in horsepower, a car's fuel efficiency decreases by 0.06823 mpg on average.
+
+# 5. Create a new data set called *new_data* where you include *only* the cars with a manual transmission. (10pts)
+```{r}
+library(dplyr)
+new_data = filter(.data = mtcars, am== 1)
+```
+
+# 6. Refit the linear model on this new data set. How do the coefficients compare - which model has higher coefficients? (10pts)
+```{r}
+plot(new_data$hp, new_data$mpg,
+     xlab = "Horsepower",
+     ylab = "Fuel Efficiency (in mpg)",
+     pch = 16,
+     main = "Relationship between Horsepower 
+     and Fuel Efficiency (Manual Transmissions)")
+lm(new_data$mpg ~ new_data$hp)
+abline(lm(new_data$mpg ~ new_data$hp))
+```
+
+## Answer: The new_data model has a higher intercept (31.84250) than the mtcars model (30.09886). However, the mtcars model has a more negative slope (-0.06823) than the new_data model (-0.05873). 
+
+# 7. Which dataset do you think is better for using a simple linear model to show the relationship between a car’s fuel efficiency (mpg) and horsepower? Explain your choice, considering things like sample size and the R-squared value. How do these factors affect how well the model can describe the relationship between the two variables? (15pts)
+```{r}
+summary(lm(mtcars$mpg ~ mtcars$hp))
+summary(lm(new_data$mpg ~ new_data$hp))
+```
+
+## Answer: The mtcars dataset is arguably better than the new_data dataset for using a simple linear model to show the relationship between a car's fuel effiency (mpg) and its horsepower. The mtcars dataset has a larger sample size (32) than the new_data dataset (13) and features more car types (those with manual AND automatic transmissions). Although the new_data model has a higher R-squared value (0.6411) than the mtcars model (0.6024), the new_data model is less reliable due to its smaller sample size. Because the mtcars dataset is stabler and generalizable to more cars than the new_data dataset, the mtcars dataset is the better fit. 
+
+
+
+
+
